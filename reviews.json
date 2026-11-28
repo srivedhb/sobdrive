@@ -2,8 +2,15 @@
   "rating": 5,
   "reviewCount": 86,
   "mapsUri": "https://maps.google.com/?cid=8205731459308380307&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
-  "updatedAt": "2026-11-26T17:22:43.981Z",
+  "updatedAt": "2026-11-28T15:52:00.335Z",
   "reviews": [
+    {
+      "rating": 5,
+      "text": "10/10 would recommend. My driver was amazing ,they were earlier than suggested time, which was 6 minutes..couldn't ask for a better service.",
+      "author": "Robbie A",
+      "publishTime": "2026-11-21T02:49:54.813257394Z",
+      "relativeTime": "a week ago"
+    },
     {
       "rating": 5,
       "text": "Thrilled to find a professional service such as this for different drive logistics needs. Nice people, providing a great service inToronto! Thank you!",
@@ -31,13 +38,6 @@
       "author": "Darlene Suchy",
       "publishTime": "2026-08-26T01:48:39.251958051Z",
       "relativeTime": "3 months ago"
-    },
-    {
-      "rating": 5,
-      "text": "Service was fantastic. Very nice, on time, responsive and patient. Had to stop for gas and not a problem. Will definitely use again.",
-      "author": "Dan W",
-      "publishTime": "2026-06-06T01:42:38.286724671Z",
-      "relativeTime": "5 months ago"
     }
   ]
 }
