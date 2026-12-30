@@ -51,13 +51,14 @@
     '          </div>',
     '          <div class="form-group full">',
     '            <div class="late-night-note" id="lateNightNote">',
-    '              <span class="late-night-note-icon">&#x1F319;</span>',
-    '              <div><strong>Late-night pricing</strong><span>After 2:30 AM, fares may vary based on driver availability. We\'ll confirm your exact price when we call to confirm.</span></div>',
+    '              <span class="late-night-note-icon">&#x2600;&#xFE0F;</span>',
+    '              <div><strong>Day rate applies</strong><span>A $25 day rate applies to rides between 2 AM and 5 PM. We\'ll confirm your exact price when we call.</span></div>',
     '            </div>',
     '          </div>',
     '          <div class="form-group full">',
     '            <button type="submit" class="form-submit">&#x1F697; Request My Driver Now</button>',
     '            <p class="form-note">We\'ll call you within 5 minutes to confirm. Available 24/7.</p>',
+    '            <p class="form-day-rate">&#x2600;&#xFE0F; <strong>$25 day rate</strong> on rides between 2 AM and 5 PM.</p>',
     '            <p class="form-policy-note">First 10 min of waiting free, then $1.50/min &#xB7; Cancel free up to 1 hr before pickup &#x2014; $30 once a driver has started &#xB7; No-show at pickup is charged the full fare.</p>',
     '            <div class="payment-methods">',
     '              <div class="payment-label">Accepted Payments</div>',
@@ -259,7 +260,7 @@ async function proceedWithBooking(btn) {
   var trip = { distance_km:'Not available', drive_time:'Not available',
                fare_estimate:'Quote manually', fare_breakdown:'', distance_source:'unavailable' };
   try {
-    if (window.SobdriveTrip) trip = await window.SobdriveTrip.estimate(pickup, dropoff);
+    if (window.SobdriveTrip) trip = await window.SobdriveTrip.estimate(pickup, dropoff, time);
   } catch (err) { console.warn('Trip estimate failed:', err); }
 
   try {
@@ -383,23 +384,25 @@ var _formStarted = false;
     var ftimeEl = document.getElementById('ftime');
     if (ftimeEl) ftimeEl.value = defVal;
 
-    // Late-night pricing note - time-based, all service areas
-    function isLateNight(timeStr) {
+    // Day-rate note - shown when the chosen time falls in 02:00-17:00.
+    // Element keeps its late-night id/class so the styling is unchanged.
+    function isDayRate(timeStr) {
       if (!timeStr) return false;
       var parts = timeStr.split(':');
       var mins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-      return mins >= 150 && mins < 360; // 02:30-06:00
+      if (isNaN(mins)) return false;
+      return mins >= 120 && mins < 1020; // 02:00-17:00
     }
-    function checkLateNight() {
+    function checkDayRate() {
       var noteEl = document.getElementById('lateNightNote');
       if (!ftimeEl || !noteEl) return;
-      noteEl.classList.toggle('show', isLateNight(ftimeEl.value));
+      noteEl.classList.toggle('show', isDayRate(ftimeEl.value));
     }
     if (ftimeEl) {
-      ftimeEl.addEventListener('input', checkLateNight);
-      ftimeEl.addEventListener('change', checkLateNight);
+      ftimeEl.addEventListener('input', checkDayRate);
+      ftimeEl.addEventListener('change', checkDayRate);
     }
-    checkLateNight();
+    checkDayRate();
 
     // GA4 form funnel tracking
     function _gaEvent(name, params) {
