@@ -170,6 +170,8 @@ footer{background:#0a0a0a;color:#444;padding:2.5rem 2rem;text-align:center;font-
 .form-submit:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(213,43,30,0.45);background:var(--red-dark)}
 .form-note{text-align:center;font-size:0.78rem;color:var(--gray);margin-top:0.75rem}
 .form-policy-note{text-align:center;font-size:0.76rem;color:var(--gray);line-height:1.55;margin-top:0.5rem}
+.form-day-rate{text-align:center;font-size:0.82rem;color:var(--dark);margin-top:0.6rem}
+.form-day-rate strong{color:var(--red)}
 .ftime-wrap{display:flex;align-items:center;gap:0.6rem}
 .ftime-wrap input{flex:1}
 .ftime-hint{font-size:0.75rem;color:var(--red);font-weight:600;white-space:nowrap}
