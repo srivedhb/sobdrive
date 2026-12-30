@@ -12,14 +12,37 @@
     return km - whole > 0.2 ? whole + 1 : whole;
   }
 
-  function fareFor(km) {
+  // Day rate: a $25 surcharge on rides booked between 02:00 and 17:00,
+  // when driver availability is thinnest. Outside that window (17:00–02:00)
+  // the standard fares apply unchanged.
+  var DAY_RATE = 25;
+  var DAY_FROM = 120;  // 02:00
+  var DAY_TO   = 1020; // 17:00
+
+  function isDayRate(timeStr) {
+    if (!timeStr) return false;
+    var parts = String(timeStr).split(':');
+    var mins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (isNaN(mins)) return false;
+    return mins >= DAY_FROM && mins < DAY_TO;
+  }
+
+  // timeStr is optional: without it the fare is the standard one, so an
+  // older caller that passes only km keeps its previous behaviour.
+  function fareFor(km, timeStr) {
+    var total, breakdown;
     if (km <= 10) {
-      return { total: 39.99, breakdown: 'Flat rate (under 10km) — no booking fee' };
+      total = 39.99;
+      breakdown = 'Flat rate (under 10km) — no booking fee';
+    } else {
+      total = 19.99 + km * 2.5;
+      breakdown = '$19.99 booking fee + ' + km + 'km x $2.50';
     }
-    return {
-      total: 19.99 + km * 2.5,
-      breakdown: '$19.99 booking fee + ' + km + 'km x $2.50',
-    };
+    if (isDayRate(timeStr)) {
+      total += DAY_RATE;
+      breakdown += ' + $25 day rate (2 AM–5 PM)';
+    }
+    return { total: total, breakdown: breakdown };
   }
 
   function money(n) { return '$' + n.toFixed(2); }
@@ -72,7 +95,7 @@
 
   // Always resolves. On failure the email says so plainly rather than
   // showing a number dispatch might quote by mistake.
-  function estimate(pickupText, dropoffText) {
+  function estimate(pickupText, dropoffText, timeStr) {
     var unavailable = {
       distance_km: 'Not available',
       drive_time: 'Not available',
@@ -100,7 +123,7 @@
 
           var km = roundKm(rawKm);
           if (km < 1) km = 1;
-          var f = fareFor(km);
+          var f = fareFor(km, timeStr);
 
           return {
             distance_km: km + ' km',
@@ -113,5 +136,5 @@
     }).catch(function () { return unavailable; });
   }
 
-  window.SobdriveTrip = { estimate: estimate, roundKm: roundKm, fareFor: fareFor };
+  window.SobdriveTrip = { estimate: estimate, roundKm: roundKm, fareFor: fareFor, isDayRate: isDayRate };
 })();
